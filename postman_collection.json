@@ -1,0 +1,65 @@
+{
+  "info": {
+    "name": "Nistula Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "nistula-collection-v1"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "Webhook — Availability + Pricing (auto_send candidate)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/webhook/message", "host": ["{{baseUrl}}"], "path": ["webhook", "message"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source\": \"whatsapp\",\n  \"guest_name\": \"Rahul Sharma\",\n  \"message\": \"Is the villa available from April 20 to 24? What is the rate for 2 adults?\",\n  \"timestamp\": \"2026-05-05T10:30:00Z\",\n  \"booking_ref\": \"NIS-2024-0891\",\n  \"property_id\": \"villa-b1\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Webhook — Complaint (escalate)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/webhook/message", "host": ["{{baseUrl}}"], "path": ["webhook", "message"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source\": \"whatsapp\",\n  \"guest_name\": \"Anjali Mehta\",\n  \"message\": \"No hot water and guests arriving in 4 hours. Unacceptable. I want a refund.\",\n  \"timestamp\": \"2026-05-05T03:00:00Z\",\n  \"booking_ref\": \"NIS-2024-1102\",\n  \"property_id\": \"villa-b1\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Webhook — Special Request (agent_review)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/webhook/message", "host": ["{{baseUrl}}"], "path": ["webhook", "message"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source\": \"airbnb\",\n  \"guest_name\": \"Karan Verma\",\n  \"message\": \"Could you arrange airport pickup and a chef for dinner on the second night?\",\n  \"timestamp\": \"2026-05-05T11:15:00Z\",\n  \"booking_ref\": \"NIS-2024-0998\",\n  \"property_id\": \"villa-b1\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Webhook — Invalid source (validation)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/webhook/message", "host": ["{{baseUrl}}"], "path": ["webhook", "message"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source\": \"telegram\",\n  \"guest_name\": \"X\",\n  \"message\": \"hi\",\n  \"timestamp\": \"2026-05-05T10:30:00Z\",\n  \"property_id\": \"villa-b1\"\n}"
+        }
+      }
+    }
+  ],
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }]
+}
